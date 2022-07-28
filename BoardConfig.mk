@@ -61,6 +61,7 @@ TW_USE_TOOLBOX := true
 TW_EXCLUDE_TWRPAPP := true
 
 TW_ENABLE_BLKDISCARD := true
+TW_EXCLUDE_APEX := true
 TW_INCLUDE_RESETPROP := true
 
 # TWRP Debug Flags
