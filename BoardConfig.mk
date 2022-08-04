@@ -60,6 +60,7 @@ TW_INPUT_BLACKLIST := "hbtp_vm"
 TW_USE_TOOLBOX := true
 TW_EXCLUDE_TWRPAPP := true
 
+TW_ENABLE_BLKDISCARD := true
 TW_INCLUDE_RESETPROP := true
 
 # TWRP Debug Flags
