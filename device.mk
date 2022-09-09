@@ -25,7 +25,6 @@ PRODUCT_PACKAGES += \
 # devices originally shipped with static partitions
 # ------------------------------------------------------------------
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
-PRODUCT_RETROFIT_DYNAMIC_PARTITIONS := true
 
 # ------------------------------------------------------------------
 # Security
