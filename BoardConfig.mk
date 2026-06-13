@@ -31,8 +31,10 @@ TW_INCLUDE_CRYPTO_FBE := true
 BOARD_USES_QCOM_FBE_DECRYPTION := true
 
 # Kernel
+ifeq ($(PRODUCT_USE_DYNAMIC_PARTITIONS),true)
 BOARD_KERNEL_CMDLINE :+ androidboot.android_dt_dir=/non-existent
 BOARD_KERNEL_CMDLINE += androidboot.boot_devices=soc/c0c4000.sdhci
+endif
 BOARD_KERNEL_CMDLINE += androidboot.console=ttyMSM0
 BOARD_KERNEL_CMDLINE += androidboot.hardware=qcom
 BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
