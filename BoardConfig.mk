@@ -111,3 +111,6 @@ TW_DEVICE_VERSION := A³-X00TD-12.1_r1
 # TWRP Debug Flags
 TWRP_INCLUDE_LOGCAT := true
 TARGET_USES_LOGD := true
+
+# PBRP Torch
+PB_TORCH_PATH := "/sys/class/leds/led:torch_0"
