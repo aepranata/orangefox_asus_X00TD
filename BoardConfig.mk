@@ -10,6 +10,11 @@
 DEVICE_PATH := device/asus/X00TD
 
 # ------------------------------------------------------------------
+# General build configuration
+# ------------------------------------------------------------------
+ALLOW_MISSING_DEPENDENCIES := true
+
+# ------------------------------------------------------------------
 # Architecture
 # Primary (64-bit) and secondary (32-bit) CPU architecture settings
 # ------------------------------------------------------------------
