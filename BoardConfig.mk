@@ -56,7 +56,7 @@ BOARD_USES_QCOM_FBE_DECRYPTION := true
 
 # Extra cmdline args required when dynamic partitions are enabled
 ifeq ($(PRODUCT_USE_DYNAMIC_PARTITIONS),true)
-BOARD_KERNEL_CMDLINE :+ androidboot.android_dt_dir=/non-existent
+BOARD_KERNEL_CMDLINE := androidboot.android_dt_dir=/non-existent
 BOARD_KERNEL_CMDLINE += androidboot.boot_devices=soc/c0c4000.sdhci
 endif
 
