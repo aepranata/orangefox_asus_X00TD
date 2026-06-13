@@ -1,10 +1,6 @@
 # mount point     fstype  device                                       flags
 
 # Core images (backup/flash candidates)
-/system_root    ext4  /dev/block/bootdevice/by-name/system     flags=display="System",fsflags="discard",wipeingui
-/system_image   emmc  /dev/block/bootdevice/by-name/system     flags=display="System Image";backup=1;flashimg=1
-/vendor         ext4  /dev/block/bootdevice/by-name/vendor     flags-display="Vendor",fsflags="discard",wipeingui
-/vendor_image   emmc  /dev/block/bootdevice/by-name/vendor     flags=display="Vendor Image";backup=1;flashimg=1
 /boot           emmc  /dev/block/bootdevice/by-name/boot       flags=display="Boot Image";backup=1;flashimg=1
 /recovery       emmc  /dev/block/bootdevice/by-name/recovery   flags=display="Recovery Image";backup=1;flashimg=1
 /vbmeta         emmc  /dev/block/bootdevice/by-name/vbmeta     flags=display="VBMeta";backup=1;flashimg=1

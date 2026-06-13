@@ -13,6 +13,10 @@ PRODUCT_PACKAGES += \
     qcom_decrypt\
     qcom_decrypt_fbe
 
+# Partitions
+PRODUCT_USE_DYNAMIC_PARTITIONS := true
+PRODUCT_RETROFIT_DYNAMIC_PARTITIONS := true
+
 # Security
 PLATFORM_VERSION := 16.1.0
 PLATFORM_SECURITY_PATCH := 2099-12-31
