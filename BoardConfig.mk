@@ -4,9 +4,15 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+# ------------------------------------------------------------------
+# Device Path
+# ------------------------------------------------------------------
 DEVICE_PATH := device/asus/X00TD
 
+# ------------------------------------------------------------------
 # Architecture
+# Primary (64-bit) and secondary (32-bit) CPU architecture settings
+# ------------------------------------------------------------------
 TARGET_ARCH := arm64
 TARGET_ARCH_VARIANT := armv8-a
 TARGET_CPU_ABI := arm64-v8a
@@ -19,22 +25,36 @@ TARGET_2ND_CPU_ABI := armeabi-v7a
 TARGET_2ND_CPU_ABI2 := armeabi
 TARGET_2ND_CPU_VARIANT := generic
 
+# Build a 64-bit recovery image and use 64-bit binder
 TARGET_BOARD_SUFFIX := _64
 TARGET_USES_64_BIT_BINDER := true
 
+# ------------------------------------------------------------------
 # Assert
+# Device identifier check used during OTA/zip flashing
+# ------------------------------------------------------------------
 TARGET_OTA_ASSERT_DEVICE := ASUS_X00TD
 
+# ------------------------------------------------------------------
 # Crypto
+# Enable support for decrypting File-Based Encryption (FBE) on
+# Qualcomm devices
+# ------------------------------------------------------------------
 TW_INCLUDE_CRYPTO := true
 TW_INCLUDE_CRYPTO_FBE := true
 BOARD_USES_QCOM_FBE_DECRYPTION := true
 
+# ------------------------------------------------------------------
 # Kernel
+# Boot image generation: kernel cmdline, header, prebuilt kernel
+# ------------------------------------------------------------------
+
+# Extra cmdline args required when dynamic partitions are enabled
 ifeq ($(PRODUCT_USE_DYNAMIC_PARTITIONS),true)
 BOARD_KERNEL_CMDLINE :+ androidboot.android_dt_dir=/non-existent
 BOARD_KERNEL_CMDLINE += androidboot.boot_devices=soc/c0c4000.sdhci
 endif
+
 BOARD_KERNEL_CMDLINE += androidboot.console=ttyMSM0
 BOARD_KERNEL_CMDLINE += androidboot.hardware=qcom
 BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
@@ -48,6 +68,7 @@ BOARD_KERNEL_CMDLINE += service_locator.enable=1
 BOARD_KERNEL_CMDLINE += swiotlb=1
 BOARD_KERNEL_CMDLINE += user_debug=31
 
+# Boot image header / layout settings
 BOARD_KERNEL_BASE := 0x00000000
 BOARD_BOOT_HEADER_VERSION := 1
 BOARD_KERNEL_PAGESIZE := 4096
@@ -57,9 +78,13 @@ BOARD_MKBOOTIMG_ARGS += --ramdisk_offset $(BOARD_RAMDISK_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --tags_offset $(BOARD_KERNEL_TAGS_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 
+# Path to prebuilt kernel image
 TARGET_PREBUILT_KERNEL := device/atiga/kernel-prebuilts/X00TD/Image.gz-dtb
 
+# ------------------------------------------------------------------
 # Partitions
+# Dynamic partition / super partition layout and filesystem support
+# ------------------------------------------------------------------
 BOARD_USES_METADATA_PARTITION := true
 BOARD_FLASH_BLOCK_SIZE := 262144 # (BOARD_KERNEL_PAGESIZE * 64)
 BOARD_RECOVERYIMAGE_PARTITION_SIZE := 67108864
@@ -74,23 +99,37 @@ BOARD_SUPER_PARTITION_GROUPS := X00TD_dynpart
 BOARD_X00TD_DYNPART_SIZE := $(shell expr $(BOARD_SUPER_PARTITION_SIZE) - 4194304)
 BOARD_X00TD_DYNPART_PARTITION_LIST := $(ALL_PARTITIONS)
 
+# Filesystem support for user data images
 TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_USERIMAGES_USE_F2FS := true
 
+# Output path for the vendor partition
 TARGET_COPY_OUT_VENDOR := vendor
 
+# ------------------------------------------------------------------
 # Platform
+# SoC and GPU identifiers
+# ------------------------------------------------------------------
 TARGET_BOARD_PLATFORM := sdm660
 TARGET_BOARD_PLATFORM_GPU := qcom-adreno509
 QCOM_BOARD_PLATFORMS += $(TARGET_BOARD_PLATFORM)
 
+# ------------------------------------------------------------------
 # Recovery
+# Display pixel format used by the recovery graphics
+# ------------------------------------------------------------------
 TARGET_RECOVERY_PIXEL_FORMAT := "RGBX_8888"
 
+# ------------------------------------------------------------------
 # SEPolicy
+# Additional vendor SELinux policy directories
+# ------------------------------------------------------------------
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 
+# ------------------------------------------------------------------
 # TWRP Configuration
+# General TWRP UI, filesystem, and feature toggles
+# ------------------------------------------------------------------
 TW_THEME := portrait_hdpi
 RECOVERY_SDCARD_ON_DATA := true
 TARGET_RECOVERY_QCOM_RTC_FIX := true
@@ -106,13 +145,18 @@ TW_EXCLUDE_APEX := true
 TW_EXCLUDE_PYTHON := true
 TW_INCLUDE_RESETPROP := true
 
-TW_EXTRA_LANGUAGES := true
 
 TW_DEVICE_VERSION := A³-X00TD-12.1_r1
 
+# ------------------------------------------------------------------
 # TWRP Debug Flags
+# Enable logcat capture within recovery
+# ------------------------------------------------------------------
 TWRP_INCLUDE_LOGCAT := true
 TARGET_USES_LOGD := true
 
+# ------------------------------------------------------------------
 # PBRP Torch
+# Flashlight sysfs path used by PitchBlack Recovery torch feature
+# ------------------------------------------------------------------
 PB_TORCH_PATH := "/sys/class/leds/led:torch_0"
