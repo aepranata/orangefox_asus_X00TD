@@ -7,7 +7,7 @@
 
 # Data & cache
 /data           ext4  /dev/block/bootdevice/by-name/userdata   flags=display="Data";encryptable=footer;fsflags="discard",wipeingui
-/metadata       ext4  /dev/block/by-name/logdump               flags=display="Metadata",fsflags="discard"
+/metadata       ext4  /dev/block/by-name/logdump               flags=display="Metadata";fsflags="discard"
 /cache          ext4  /dev/block/bootdevice/by-name/cache      flags=display="Cache";fsflags="discard",wipeingui
 
 # Firmware
