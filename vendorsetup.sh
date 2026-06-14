@@ -4,7 +4,7 @@
 # =============================================
 
 # === Identitas Build ===
-export FOX_VERSION="A³-X00TD-12.1_r1"
+export FOX_MAINTAINER_PATCH_VERSION="1"
 export OF_MAINTAINER="aepranata"
 export FOX_VARIANT="default"
 
