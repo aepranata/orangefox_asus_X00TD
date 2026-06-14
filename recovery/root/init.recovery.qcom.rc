@@ -28,10 +28,10 @@
 # Qcom common decryption
 import /init.recovery.qcom_decrypt.rc
 
-# Fstab
-on init
-    exec u:r:recovery:s0 -- /system/bin/merge-fstab.sh
-
 on fs
     wait /dev/block/platform/soc/${ro.boot.bootdevice}
     symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice
+
+# Fstab
+on init
+    exec u:r:recovery:s0 -- /system/bin/merge-fstab.sh

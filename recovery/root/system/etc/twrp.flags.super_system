@@ -1,0 +1,2 @@
+# Super partitions
+/super          emmc  /dev/block/by-name/system                flags=display="Super";backup=1

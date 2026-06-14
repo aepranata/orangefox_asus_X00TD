@@ -6,8 +6,8 @@
 /vbmeta         emmc  /dev/block/bootdevice/by-name/vbmeta     flags=display="VBMeta";backup=1;flashimg=1
 
 # Data & cache
-/data           ext4  /dev/block/bootdevice/by-name/userdata   flags=display="Data";encryptable=footer;fsflags="discard",wipeingui
 /metadata       ext4  /dev/block/by-name/logdump               flags=display="Metadata";fsflags="discard"
+/data           ext4  /dev/block/bootdevice/by-name/userdata   flags=fsflags="discard"
 /cache          ext4  /dev/block/bootdevice/by-name/cache      flags=display="Cache";fsflags="discard",wipeingui
 
 # Firmware
