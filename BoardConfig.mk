@@ -38,7 +38,13 @@ TARGET_USES_64_BIT_BINDER := true
 # Assert
 # Device identifier check used during OTA/zip flashing
 # ------------------------------------------------------------------
-TARGET_OTA_ASSERT_DEVICE := ASUS_X00TD
+TARGET_OTA_ASSERT_DEVICE := ASUS_X00TD,X00TD,X00T
+
+# ------------------------------------------------------------------
+# Bootloader
+# ------------------------------------------------------------------
+TARGET_BOOTLOADER_BOARD_NAME := sdm636
+TARGET_NO_BOOTLOADER := true
 
 # ------------------------------------------------------------------
 # Crypto
@@ -53,25 +59,26 @@ BOARD_USES_QCOM_FBE_DECRYPTION := true
 # Kernel
 # Boot image generation: kernel cmdline, header, prebuilt kernel
 # ------------------------------------------------------------------
-
-# Extra cmdline args required when dynamic partitions are enabled
-ifeq ($(PRODUCT_USE_DYNAMIC_PARTITIONS),true)
-BOARD_KERNEL_CMDLINE := androidboot.android_dt_dir=/non-existent
-BOARD_KERNEL_CMDLINE += androidboot.boot_devices=soc/c0c4000.sdhci
-endif
-
+BOARD_KERNEL_CMDLINE := androidboot.configfs=true
 BOARD_KERNEL_CMDLINE += androidboot.console=ttyMSM0
 BOARD_KERNEL_CMDLINE += androidboot.hardware=qcom
 BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
-#BOARD_KERNEL_CMDLINE += buildvariant=userdebug
+BOARD_KERNEL_CMDLINE += androidboot.usbcontroller=a800000.dwc3
 BOARD_KERNEL_CMDLINE += console=ttyMSM0,115200,n8
 BOARD_KERNEL_CMDLINE += earlycon=msm_hsl_uart,0xc170000
 BOARD_KERNEL_CMDLINE += ehci-hcd.park=3
-BOARD_KERNEL_CMDLINE += loop.max_part=7
+BOARD_KERNEL_CMDLINE += lpm_levels.sleep_disabled=1
 BOARD_KERNEL_CMDLINE += msm_rtb.filter=0x37
+BOARD_KERNEL_CMDLINE += sched_enable_hmp=1
+BOARD_KERNEL_CMDLINE += sched_enable_power_aware=1
 BOARD_KERNEL_CMDLINE += service_locator.enable=1
-#BOARD_KERNEL_CMDLINE += swiotlb=1
 BOARD_KERNEL_CMDLINE += user_debug=31
+
+# Extra cmdline args required when dynamic partitions are enabled
+ifeq ($(PRODUCT_USE_DYNAMIC_PARTITIONS),true)
+BOARD_KERNEL_CMDLINE += androidboot.android_dt_dir=/non-existent
+BOARD_KERNEL_CMDLINE += androidboot.boot_devices=soc/c0c4000.sdhci
+endif
 
 # Boot image header / layout settings
 BOARD_KERNEL_BASE := 0x00000000
@@ -151,7 +158,6 @@ TW_ENABLE_BLKDISCARD := true
 TW_EXCLUDE_APEX := true
 TW_EXCLUDE_PYTHON := true
 TW_INCLUDE_RESETPROP := true
-
 
 TW_DEVICE_VERSION := A³-X00TD-12.1_r1
 
