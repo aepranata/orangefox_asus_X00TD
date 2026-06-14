@@ -159,17 +159,9 @@ TW_EXCLUDE_APEX := true
 TW_EXCLUDE_PYTHON := true
 TW_INCLUDE_RESETPROP := true
 
-TW_DEVICE_VERSION := A³-X00TD-12.1_r1
-
 # ------------------------------------------------------------------
 # TWRP Debug Flags
 # Enable logcat capture within recovery
 # ------------------------------------------------------------------
 TWRP_INCLUDE_LOGCAT := true
 TARGET_USES_LOGD := true
-
-# ------------------------------------------------------------------
-# PBRP Torch
-# Flashlight sysfs path used by PitchBlack Recovery torch feature
-# ------------------------------------------------------------------
-PB_TORCH_PATH := "/sys/class/leds/led:torch_0"
