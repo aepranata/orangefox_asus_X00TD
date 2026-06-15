@@ -91,7 +91,8 @@ BOARD_MKBOOTIMG_ARGS += --tags_offset $(BOARD_KERNEL_TAGS_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 
 # Path to prebuilt kernel image
-TARGET_PREBUILT_KERNEL := device/atiga/kernel-prebuilts/X00TD/Image.gz-dtb
+BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
+TARGET_PREBUILT_KERNEL := device/atiga/kernel-prebuilts/X00TD/$(BOARD_KERNEL_IMAGE_NAME)
 
 # ------------------------------------------------------------------
 # Partitions
