@@ -30,10 +30,6 @@ TARGET_2ND_CPU_ABI := armeabi-v7a
 TARGET_2ND_CPU_ABI2 := armeabi
 TARGET_2ND_CPU_VARIANT := generic
 
-# Build a 64-bit recovery image and use 64-bit binder
-TARGET_BOARD_SUFFIX := _64
-TARGET_USES_64_BIT_BINDER := true
-
 # ------------------------------------------------------------------
 # Assert
 # Device identifier check used during OTA/zip flashing
