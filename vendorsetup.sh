@@ -26,7 +26,7 @@ export OF_QUICK_BACKUP_LIST="/data;/system_image;/vendor_image;/boot;"
 # === Versioning ===
 export FOX_MAINTAINER_PATCH_VERSION=1
 export OF_MAINTAINER="aepranata"
-export FOX_BUILD_TYPE="Unofficial"
+export FOX_BUILD_TYPE="Beta"
 
 # === Binaries ===
 export FOX_USE_NANO_EDITOR=1
