@@ -121,7 +121,7 @@ TARGET_COPY_OUT_VENDOR := vendor
 # ------------------------------------------------------------------
 TARGET_BOARD_PLATFORM := sdm660
 TARGET_BOARD_PLATFORM_GPU := qcom-adreno509
-QCOM_BOARD_PLATFORMS += $(TARGET_BOARD_PLATFORM)
+TARGET_SUPPORTS_64_BIT_APPS := true
 
 # ------------------------------------------------------------------
 # Recovery
