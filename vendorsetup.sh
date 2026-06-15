@@ -13,13 +13,12 @@ export OF_STATUS_INDENT_RIGHT=48
 export OF_ALLOW_DISABLE_NAVBAR=0
 
 # === Device ===
-export TARGET_DEVICE_ALT="ASUS_X00T,ASUS_X00TD,X00TD,X00T"
-export PLATFORM_SECURITY_PATCH=2099-12-31
+export TARGET_DEVICE_ALT="ASUS_X00TD,X00TD,X00T"
 
 # === Features ===
 export FOX_VANILLA_BUILD=1
 export OF_DISABLE_MIUI_SPECIFIC_FEATURES=1
-export OF_PATCH_AVB20=1
+#export OF_PATCH_AVB20=1
 export OF_IGNORE_LOGICAL_MOUNT_ERRORS=1
 export OF_SKIP_FBE_DECRYPTION=1
 export OF_QUICK_BACKUP_LIST="/data;/system_image;/vendor_image;/boot;"
@@ -28,7 +27,6 @@ export OF_QUICK_BACKUP_LIST="/data;/system_image;/vendor_image;/boot;"
 export FOX_MAINTAINER_PATCH_VERSION=1
 export OF_MAINTAINER="aepranata"
 export FOX_BUILD_TYPE="Unofficial"
-export FOX_VARIANT="X00TD"
 
 # === Binaries ===
 export FOX_USE_NANO_EDITOR=1
